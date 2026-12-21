@@ -4,7 +4,7 @@ SRC_DIR := src
 BIN_DIR := bin
 
 CC      := gcc
-CFLAGS  := -Wall -Wextra -std=gnu17 -O2
+CFLAGS  := -Wall -Wextra -std=gnu17 -O2 -g
 ASFLAGS :=
 LDFLAGS :=
 LDLIBS  :=

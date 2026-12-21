@@ -29,8 +29,8 @@ void lex_init(LexState *ls, FILE *fp) {
 }
 
 static inline bool isseperator(char c) {
-	// . || ,
-	return c == '.' || c == ',' ? true : false;
+	// .
+	return c == '.' ? true : false;
 }
 
 static inline size_t next(LexState *ls) {
@@ -47,7 +47,12 @@ Token parse_digit(LexState* ls) {
 
 	while (isdigit(*current) || isseperator(*current)) {
 		if (isseperator(*current)) {
-			tokenKind = TK_FLOAT;
+
+			if (tokenKind != TK_FLOAT) {	
+				tokenKind = TK_FLOAT;
+			} else {
+				break;
+			}
 		}
 		current = &ls->buffer[next(ls)];
 	}
@@ -72,8 +77,8 @@ Token parse_digit(LexState* ls) {
 
 void lex_parse(LexState *ls) {
 
-	for (int i = 0; i < ls->buffer_size; i++) {
-		char c = ls->buffer[i];
+	while (ls->current < ls->buffer_size) {
+		char c = ls->buffer[ls->current];
 
 		if (isdigit(c)) {
 			Token tk = parse_digit(ls);
@@ -81,6 +86,7 @@ void lex_parse(LexState *ls) {
 			continue;
 		}
 
+		next(ls);
 		switch(c) {
 
 			MATCH_ADD_TOKEN('(', TK_BRACE_OPEN);

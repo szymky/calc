@@ -29,7 +29,7 @@ int main(int argc, char **argv) {
 
 	lex_parse(&ls);
 
-	for (int i = 0; i < ls.token_stream.allocated; i++) {
+	for (size_t i = 0; i < ls.token_stream.allocated; i++) {
 
 		Token *tk = (Token *)vector_at(&ls.token_stream, i);
 		token_print(tk);printf("\n");
