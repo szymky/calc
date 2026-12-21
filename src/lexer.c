@@ -4,6 +4,16 @@
 #include <ctype.h>
 #include <stdbool.h>
 
+#define MATCH_ADD_TOKEN(C, IDENT) \
+				case C: \
+					{ \
+						Token tk = { { .c = c }, IDENT }; \
+						vector_push(&ls->token_stream, &tk); \
+						continue; \
+					} \
+					break; \
+
+
 void lex_init(LexState *ls, FILE *fp) {
 
 	ls->current = 0;
@@ -72,64 +82,14 @@ void lex_parse(LexState *ls) {
 		}
 
 		switch(c) {
-		case '(':
-			{
-				Token tk = { {.c = c}, TK_BRACE_OPEN };
-				vector_push(&ls->token_stream, &tk);
-				continue;
-			}
-			break;
-		case ')':
-			{
-				Token tk = { {.c = c}, TK_BRACE_CLOSE };
-				vector_push(&ls->token_stream, &tk);
-				continue;
-			}
-			break;
 
-
-		case '+':
-			{
-				Token tk = { {.c = c}, TK_PLUS };
-				vector_push(&ls->token_stream, &tk);
-				continue;
-			}
-			break;
-
-		case '-':
-			{
-				Token tk = { {.c = c}, TK_MINUS };
-				vector_push(&ls->token_stream, &tk);
-				continue;
-			}
-			break;
-
-
-		case '*':
-			{
-				Token tk = { { .c = c }, TK_MULTIPLY };
-				vector_push(&ls->token_stream, &tk);
-				continue;
-			}
-			break;
-
-
-		case '/':
-			{
-				Token tk = { { .c = c }, TK_DIVIDE };
-				vector_push(&ls->token_stream, &tk);
-				continue;
-			}
-			break;
-
-
-		case '%':
-			{
-				Token tk = { { .c = c }, TK_MODULO };
-				vector_push(&ls->token_stream, &tk);
-				continue;
-			}
-			break;
+			MATCH_ADD_TOKEN('(', TK_BRACE_OPEN);
+			MATCH_ADD_TOKEN(')', TK_BRACE_CLOSE);
+			MATCH_ADD_TOKEN('+', TK_PLUS);
+			MATCH_ADD_TOKEN('-', TK_MINUS);
+			MATCH_ADD_TOKEN('*', TK_MULTIPLY);
+			MATCH_ADD_TOKEN('/', TK_DIVIDE);
+			MATCH_ADD_TOKEN('%', TK_MODULO);
 		}
 	}
 }
