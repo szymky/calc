@@ -28,30 +28,6 @@ struct Token {
 	TokenKind tokenKind;
 };
 
-static inline void token_print(Token *t) {
-
-	switch (t->tokenKind) {
-
-	case TK_BRACE_OPEN:
-	case TK_BRACE_CLOSE:
-	case TK_PLUS:
-	case TK_MINUS:
-	case TK_MULTIPLY:
-	case TK_DIVIDE:
-	case TK_MODULO:
-		printf("%c", t->semInfo.c);
-		break;	
-
-	case TK_INT:
-		printf("%ld", t->semInfo.l);
-		break;
-	case TK_FLOAT:
-		printf("%f", t->semInfo.d);
-		break;
-	}
-
-}
-
 typedef struct {
 	size_t 	current;
 	char   *buffer;

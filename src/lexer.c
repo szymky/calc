@@ -29,7 +29,6 @@ void lex_init(LexState *ls, FILE *fp) {
 }
 
 static inline bool isseperator(char c) {
-	// .
 	return c == '.' ? true : false;
 }
 
@@ -45,18 +44,23 @@ Token parse_digit(LexState* ls) {
 
 	char *current = &ls->buffer[ls->current];
 
-	while (isdigit(*current) || isseperator(*current)) {
-		if (isseperator(*current)) {
+	for (;;) {
+		char c = *current;
 
+		if (isseperator(c)) {
 			if (tokenKind != TK_FLOAT) {	
 				tokenKind = TK_FLOAT;
 			} else {
 				break;
 			}
+		} else if (isdigit((unsigned char)c)) {
+		
+		} else {
+			break;
 		}
+
 		current = &ls->buffer[next(ls)];
 	}
-
 	end = ls->current;
 
 	char saved = ls->buffer[end];
@@ -88,7 +92,6 @@ void lex_parse(LexState *ls) {
 
 		next(ls);
 		switch(c) {
-
 			MATCH_ADD_TOKEN('(', TK_BRACE_OPEN);
 			MATCH_ADD_TOKEN(')', TK_BRACE_CLOSE);
 			MATCH_ADD_TOKEN('+', TK_PLUS);
